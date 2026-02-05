@@ -11,6 +11,7 @@ import { createDualPuzzle } from './puzzle-generators/dual-puzzle';
 import { createDexPuzzle } from './puzzle-generators/dex-puzzle';
 import { createCriteriaPuzzle } from './puzzle-generators/criteria-puzzle';
 import { createEasyCriteriaPuzzle } from './puzzle-generators/easy-criteria-puzzle';
+import { createShopPuzzle } from './puzzle-generators/shop-puzzle';
 import { createCrosswordPuzzle } from './puzzle-generators/crossword-puzzle';
 
 
@@ -32,6 +33,8 @@ export async function generatePuzzle(mode: JepokuMode): Promise<Puzzle | null> {
             return createCriteriaPuzzle();
         case 'easy-criteria':
             return createEasyCriteriaPuzzle();
+        case 'shop':
+            return createShopPuzzle();
         case 'crossword':
             return createCrosswordPuzzle();
         case 'easy':
@@ -39,6 +42,7 @@ export async function generatePuzzle(mode: JepokuMode): Promise<Puzzle | null> {
         case 'hard':
         case 'blinded':
         case 'timer':
+        case 'ditto':
         case 'sprite':
              return createStandardPuzzle(mode);
         default:

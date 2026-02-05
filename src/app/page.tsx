@@ -78,6 +78,9 @@ export default function HomePage() {
                     <DropdownMenuItem asChild>
                         <Link href="/?mode=easy-criteria" >Easy Criteria</Link>
                     </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                        <Link href="/?mode=shop" >Shop Mode</Link>
+                    </DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <RefreshButton />
                 </ScrollArea>

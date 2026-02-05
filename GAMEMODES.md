@@ -90,3 +90,8 @@ This document provides a brief overview of each game mode available in Jepoku.
 - **Criteria**: A small set of basic clues are revealed every 15 seconds.
 - **Mechanic**: A 2-minute timer starts. The player must guess the Pokémon's name based on an expanding, fixed-order list of clues (e.g., Type 1, Type 2, Region...).
 - **Goal**: Guess the Pokémon before time runs out.
+
+### Shop Mode
+- **Grid Size**: 1 Pokémon to guess
+- **Mechanic**: You start with 200 tokens. Each guess costs 5 tokens. You can spend tokens to buy clues about the current Pokémon (types, moves, ability, generation, egg group, evolution status, BST, and individual stats). A correct guess awards 300 tokens.
+- **Goal**: Guess as many Pokémon as you can before you run out of tokens.

@@ -128,7 +128,9 @@ export function CrosswordBoard({ getPuzzleAction, checkAnswersAction, mode }: Cr
                                         <div key={key} className="relative aspect-square">
                                             {clueNumber && <div className="absolute top-0 left-0.5 text-xs text-gray-400 font-bold">{clueNumber}</div>}
                                             <input
-                                                ref={el => inputRefs.current[key] = el}
+                                                ref={(el) => {
+                                                  inputRefs.current[key] = el;
+                                                }}
                                                 type="text"
                                                 maxLength={1}
                                                 onChange={(e) => handleInputChange(e, r, c)}
