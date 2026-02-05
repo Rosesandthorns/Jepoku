@@ -11,6 +11,7 @@ import { OrderModeBoard } from '@/components/order-mode-board';
 import { DualModeBoard } from '@/components/dual-mode-board';
 import { DexModeBoard } from '@/components/dex-mode-board';
 import { CriteriaModeBoard } from '@/components/criteria-mode-board';
+import { ShopModeBoard } from '@/components/shop-mode-board';
 import { CrosswordBoard } from '@/components/crossword-board';
 import { Loader2 } from 'lucide-react';
 import {
@@ -38,12 +39,14 @@ function PuzzleLoaderInternal() {
       case 'imposter':
       case 'miss-matched':
       case 'timer':
+      case 'ditto':
       case 'order':
       case 'sprite':
       case 'dex':
       case 'dual':
       case 'criteria':
       case 'easy-criteria':
+      case 'shop':
       case 'crossword':
         return param;
       default:
@@ -57,7 +60,7 @@ function PuzzleLoaderInternal() {
   const [isPending, startTransition] = useTransition();
 
   useEffect(() => {
-    if (['timer', 'criteria', 'easy-criteria', 'crossword'].includes(mode)) {
+    if (['timer', 'criteria', 'easy-criteria', 'shop', 'crossword'].includes(mode)) {
       setPuzzle(null); // These modes manage their own puzzle loading
       return;
     }
@@ -77,6 +80,10 @@ function PuzzleLoaderInternal() {
   
   if (mode === 'criteria' || mode === 'easy-criteria') {
     return <CriteriaModeBoard getPuzzleAction={getNewPuzzle} getPokemonNamesAction={getPokemonNames} mode={mode} />;
+  }
+
+  if (mode === 'shop') {
+    return <ShopModeBoard getPuzzleAction={getNewPuzzle} getPokemonNamesAction={getPokemonNames} />;
   }
   
   if (mode === 'crossword') {

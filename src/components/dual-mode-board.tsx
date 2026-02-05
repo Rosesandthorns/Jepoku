@@ -89,13 +89,13 @@ export const DualModeBoard: FC<DualModeBoardProps> = ({ puzzle, checkAnswersActi
     }
   }, [state.isCorrect, puzzleId, score]);
 
-  const getSelectClass = (isCorrect: boolean | null) => {
+  const getSelectClass = (isCorrect: boolean | null | undefined) => {
     if (isCorrect === true) return 'border-green-500 ring-green-500';
     if (isCorrect === false) return 'border-red-500 ring-red-500';
     return '';
   };
   
-  const renderResultIcon = (isCorrect: boolean | null) => {
+  const renderResultIcon = (isCorrect: boolean | null | undefined) => {
     if (isCorrect === true) return <Check className="absolute right-2 top-1/2 -translate-y-1/2 h-5 w-5 text-green-500" />;
     if (isCorrect === false) return <X className="absolute right-2 top-1/2 -translate-y-1/2 h-5 w-5 text-red-500" />;
     return null;
